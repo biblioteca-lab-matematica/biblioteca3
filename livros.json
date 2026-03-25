@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "titulo": "Dom Casmurro",
+    "autor": "Machado de Assis",
+    "ano": 1899,
+    "imagem": "img/dom_casmurro.jpg",
+    "etiqueta": "311-A6-P2-1/1",
+    "genero": "Romance"
+  },
+  {
+    "id": 2,
+    "titulo": "O Hobbit",
+    "autor": "J.R.R. Tolkien",
+    "ano": 1937,
+    "imagem": "img/hobbit.jpg",
+    "etiqueta": "312-B1-P1-2/3",
+    "genero": "Fantasia"
+  },
+  {
+    "id": 3,
+    "titulo": "It",
+    "autor": "Stephen King",
+    "ano": 1986,
+    "imagem": "img/it.jpg",
+    "etiqueta": "310-C2-P1-1/1",
+    "genero": "Terror"
+  }
+]

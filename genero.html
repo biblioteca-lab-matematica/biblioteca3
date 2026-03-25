@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Livros por Gênero</title>
+</head>
+<body>
+
+<a href="index.html">⬅ Voltar</a>
+
+<h1 id="titulo"></h1>
+<ul id="lista"></ul>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const genero = params.get("genero");
+
+document.getElementById("titulo").textContent = genero;
+
+fetch("livros.json")
+  .then(res => res.json())
+  .then(livros => {
+    const filtrados = livros.filter(l => l.genero === genero);
+
+    const lista = document.getElementById("lista");
+
+    filtrados.forEach(livro => {
+      const li = document.createElement("li");
+      li.textContent = livro.titulo + " (" + livro.autor + ")";
+
+      li.onclick = () => {
+        window.location.href = `detalhes.html?id=${livro.id}`;
+      };
+
+      lista.appendChild(li);
+    });
+  });
+</script>
+
+</body>
+</html>

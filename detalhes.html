@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Detalhes do Livro</title>
+</head>
+<body>
+
+<a href="index.html">⬅ Voltar</a>
+
+<h1 id="titulo"></h1>
+<img id="imagem" width="200">
+
+<p><strong>Autor:</strong> <span id="autor"></span></p>
+<p><strong>Ano:</strong> <span id="ano"></span></p>
+<p><strong>Etiqueta:</strong> <span id="etiqueta"></span></p>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const id = parseInt(params.get("id"));
+
+fetch("livros.json")
+  .then(res => res.json())
+  .then(livros => {
+    const livro = livros.find(l => l.id === id);
+
+    if (livro) {
+      document.getElementById("titulo").textContent = livro.titulo;
+      document.getElementById("autor").textContent = livro.autor;
+      document.getElementById("ano").textContent = livro.ano;
+      document.getElementById("etiqueta").textContent = livro.etiqueta;
+      document.getElementById("imagem").src = livro.imagem;
+    }
+  });
+</script>
+
+</body>
+</html>

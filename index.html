@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Biblioteca</title>
+</head>
+<body>
+
+<h1>📚 Gêneros</h1>
+<ul id="lista"></ul>
+
+<script>
+fetch("livros.json")
+  .then(res => res.json())
+  .then(livros => {
+    const generos = [...new Set(livros.map(l => l.genero))];
+
+    const lista = document.getElementById("lista");
+
+    generos.forEach(genero => {
+      const li = document.createElement("li");
+      li.textContent = genero;
+
+      li.onclick = () => {
+        window.location.href = `genero.html?genero=${encodeURIComponent(genero)}`;
+      };
+
+      lista.appendChild(li);
+    });
+  });
+</script>
+
+</body>
+</html>
